@@ -183,7 +183,7 @@ $$
   * **X-Axis ($\lambda$):** Dimensionless soft high-frequency cutoff parameter used in the model test function $f(n) = n^3 e^{-\lambda n}$ (the physical limit corresponds to $\lambda \to 0^+$).
   * **Y-Axis:** Numerical difference between the discrete mode sum $\sum_{n=1}^{\infty} n^3 e^{-\lambda n}$ and the continuous integral $\int_0^{\infty} x^3 e^{-\lambda x}\,dx = \frac{6}{\lambda^4}$.
   * **Blue Curve:** Evaluates the regularized difference numerically over $\lambda \in [0.015, 0.15]$. As $\lambda$ decreases, the curve smoothly rises and converges toward the Euler-Maclaurin limit (with leading finite-cutoff correction $-\frac{\lambda^2}{504}$).
-  * **Red Dashed Line ($+\frac{1}{120} \approx +0.0083$):** The exact analytic residue $\zeta(-3) = -\frac{B_4}{4!} f'''(0) = +\frac{6}{720} = +\frac{1}{120}$ predicted by the Euler-Maclaurin formula. *(Note: this test sum is positive because $f'''(0) = +6$, whereas in the 3D Casimir derivation above, $F'''(0) = -\frac{\pi^2\hbar c A}{d^3}$ is negative, producing the attractive energy $-\frac{\pi^2\hbar c}{720 d^3}$.)*
+  * **Red Dashed Line ($+\frac{1}{120} \approx +0.0083$):** The exact analytic residue $\zeta(-3) = -\frac{B_4}{4!} f'''(0) = +\frac{6}{720} = +\frac{1}{120}$ predicted by the Euler-Maclaurin formula.
 * **Subplot (b) — Casimir Pressure vs. Plate Separation:**
   * **X-Axis ($d$):** Plate separation distance on a logarithmic scale from $10\,\mathrm{nm}$ to $1000\,\mathrm{nm}$ ($1\,\mu\mathrm{m}$).
   * **Y-Axis ($|F/A|$):** Absolute attractive pressure in Pascals ($\mathrm{N/m^2}$) on a logarithmic scale.
