@@ -144,24 +144,26 @@ $$(\Delta n)^2 = \langle \hat{n}^2 \rangle - \langle \hat{n} \rangle^2 = \bar{n}
 **Reference:** Chapter 2 (*Field Quantization*), Section 2.6: *Vacuum Fluctuations and the Zero-Point Energy*
 
 #### The Physics & Mathematics
-The zero-point energy of the quantized electromagnetic field is obtained by summing $\frac{1}{2}\hbar \omega$ over all allowed spatial modes. For two parallel, perfectly conducting uncharged plates of area $A$ separated by distance $d$:
+The zero-point energy of the quantized electromagnetic field is obtained by summing $\frac{1}{2}\hbar \omega$ over all allowed spatial modes and polarizations. For two parallel, perfectly conducting uncharged plates of area $A$ separated by distance $d$:
 
-- **Inside the cavity:** The conducting boundary conditions discretize the wavevector component normal to the plates: $k_z = \frac{n \pi}{d}$ ($n = 1, 2, 3, \dots$).
-- **Outside the cavity:** The modes form a continuous spectrum.
+- **Inside the cavity:** The conducting boundary conditions discretize the wavevector component normal to the plates: $k_z = \frac{n \pi}{d}$ ($n = 0, 1, 2, \dots$). For $n \ge 1$ there are two transverse polarizations (TE and TM), while for $n = 0$ only a single polarization (TM) is permitted.
+- **Outside the cavity:** The modes form a continuous spectrum with two polarizations.
 
 The difference in zero-point energy between the bounded cavity and an equivalent volume of free space is formally infinite:
 
 $$
-\Delta E_0(d) = \hbar c A \left[ \sum_{n=1}^{\infty} \int \frac{d^2 k_{\perp}}{(2\pi)^2} \sqrt{k_{\perp}^2 + \left(\frac{n\pi}{d}\right)^2} - \int_0^{\infty} dn \int \frac{d^2 k_{\perp}}{(2\pi)^2} \sqrt{k_{\perp}^2 + \left(\frac{n\pi}{d}\right)^2} \right]
+\Delta E_0(d) = \hbar c A \left[ {\sum_{n=0}^{\infty}}' \int \frac{d^2 k_{\perp}}{(2\pi)^2} \sqrt{k_{\perp}^2 + \left(\frac{n\pi}{d}\right)^2} - \int_0^{\infty} dn \int \frac{d^2 k_{\perp}}{(2\pi)^2} \sqrt{k_{\perp}^2 + \left(\frac{n\pi}{d}\right)^2} \right]
 $$
 
-To extract the physical, measurable energy, a high-frequency exponential cutoff factor $e^{-\lambda \omega}$ ($\lambda \to 0$) is introduced. Applying the **Euler-Maclaurin summation formula**:
+where the prime indicates that the $n=0$ term is weighted by $\frac{1}{2}$.
+
+To extract the physical, measurable energy, a high-frequency exponential cutoff factor $e^{-\lambda \omega}$ ($\lambda \to 0^+$) is introduced. Defining $F(n)$ as the cutoff-regularized $k_{\perp}$-integral and applying the **Euler-Maclaurin summation formula**:
 
 $$
-\sum_{n=1}^{\infty} F(n) - \int_0^{\infty} F(n) \, dn = -\frac{1}{12} F'(0) + \frac{1}{720} F'''(0) - \dots
+{\sum_{n=0}^{\infty}}' F(n) - \int_0^{\infty} F(n) \, dn = -\frac{1}{12} F'(0) + \frac{1}{720} F'''(0) - \dots
 $$
 
-The divergent terms proportional to $\lambda^{-4}$ and $\lambda^{-2}$ cancel out identically, leaving a finite, negative regularized energy:
+With the boundary conditions $F'(0) = 0$ and $F'''(0) = -\frac{\pi^2 \hbar c A}{d^3}$, the divergent volume term proportional to $\lambda^{-4}$ cancels identically (and the $\lambda^{-3}$ term cancels with the $n=0$ TM mode), while all higher-order derivatives vanish as $\lambda \to 0^+$. This leaves a finite, negative regularized energy:
 
 $$
 \frac{\Delta E_0(d)}{A} = -\frac{\pi^2 \hbar c}{720 \, d^3}
@@ -178,14 +180,14 @@ $$
 
 #### Detailed Plot Guide & Analysis
 * **Subplot (a) — Numerical Demonstration of Mode Regularization:**
-  * **X-Axis ($\lambda$):** Soft high-frequency cutoff parameter. The physical limit corresponds to $\lambda \to 0$ (all high-frequency vacuum modes restored).
-  * **Y-Axis:** Numerical difference between the discrete cavity mode sum and the continuous free-space integral.
-  * **Blue Curve:** Evaluates the mode difference numerically across different cutoff values.
-  * **Red Dashed Line ($-\frac{1}{120} \approx -0.00833$):** The exact residue predicted by the Euler-Maclaurin formula. As $\lambda \to 0$, the numerical sum converges precisely to this universal finite constant, demonstrating that the infinite zero-point energy contains a well-defined, observable physical difference.
+  * **X-Axis ($\lambda$):** Dimensionless soft high-frequency cutoff parameter used in the model test function $f(n) = n^3 e^{-\lambda n}$ (the physical limit corresponds to $\lambda \to 0^+$).
+  * **Y-Axis:** Numerical difference between the discrete mode sum $\sum_{n=1}^{\infty} n^3 e^{-\lambda n}$ and the continuous integral $\int_0^{\infty} x^3 e^{-\lambda x}\,dx = \frac{6}{\lambda^4}$.
+  * **Blue Curve:** Evaluates the regularized difference numerically over $\lambda \in [0.015, 0.15]$. As $\lambda$ decreases, the curve smoothly rises and converges toward the Euler-Maclaurin limit (with leading finite-cutoff correction $-\frac{\lambda^2}{504}$).
+  * **Red Dashed Line ($+\frac{1}{120} \approx +0.0083$):** The exact analytic residue $\zeta(-3) = -\frac{B_4}{4!} f'''(0) = +\frac{6}{720} = +\frac{1}{120}$ predicted by the Euler-Maclaurin formula. *(Note: this test sum is positive because $f'''(0) = +6$, whereas in the 3D Casimir derivation above, $F'''(0) = -\frac{\pi^2\hbar c A}{d^3}$ is negative, producing the attractive energy $-\frac{\pi^2\hbar c}{720 d^3}$.)*
 * **Subplot (b) — Casimir Pressure vs. Plate Separation:**
   * **X-Axis ($d$):** Plate separation distance on a logarithmic scale from $10\,\mathrm{nm}$ to $1000\,\mathrm{nm}$ ($1\,\mu\mathrm{m}$).
   * **Y-Axis ($|F/A|$):** Absolute attractive pressure in Pascals ($\mathrm{N/m^2}$) on a logarithmic scale.
-  * **Power Law Scaling ($1/d^4$):** Because of the quartic inverse power law, the force drops precipitously with distance (a slope of $-4$ on the log-log plot).
+  * **Power Law Scaling ($1/d^4$):** Because of the inverse fourth-power law, the pressure drops precipitously with distance (a slope of $-4$ on the log-log plot).
   * **Macroscopic Impact at the Nanoscale:**
-    * At $d = 100\,\mathrm{nm}$, the pressure is approximately $13\,\mathrm{Pa}$.
-    * At $d = 10\,\mathrm{nm}$, the quantum pressure surges to over $1.3 \times 10^5\,\mathrm{Pa}$ (greater than **$1.3$ atmospheres**!). This quantum mechanical force is large enough to cause "stiction" (spontaneous sticking) in Micro- and Nano-Electro-Mechanical Systems (MEMS/NEMS).
+    * At $d = 100\,\mathrm{nm}$, the pressure is approximately $13.0\,\mathrm{Pa}$.
+    * At $d = 10\,\mathrm{nm}$, the quantum pressure surges to approximately $1.3 \times 10^5\,\mathrm{Pa}$ (**$\approx 1.3$ atmospheres**). This quantum mechanical force is large enough to cause "stiction" (spontaneous sticking) in Micro- and Nano-Electro-Mechanical Systems (MEMS/NEMS).
